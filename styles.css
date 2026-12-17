@@ -152,7 +152,7 @@ code, pre {
 }
 
 .brand-logo-pill img {
-  height: 46px;
+  height: 44px;
   width: auto;
   display: block;
   border-radius: 0;
@@ -162,8 +162,8 @@ code, pre {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 28px;
-  padding: 20px 30px;
+  gap: 26px;
+  padding: 18px 28px;
   margin-bottom: 28px;
   max-width: 100%;
   border-radius: 18px;
@@ -172,15 +172,9 @@ code, pre {
   box-shadow: 0 12px 32px rgba(11, 28, 36, 0.16);
 }
 
-.institutional-bar img.logo-firma {
-  height: 82px;
-  width: auto;
-  max-width: 100%;
-  display: block;
-}
-
+.institutional-bar img.logo-firma,
 .institutional-bar img.logo-up {
-  height: 92px;
+  height: 84px;
   width: auto;
   max-width: 100%;
   display: block;
@@ -188,7 +182,7 @@ code, pre {
 
 .institutional-divider {
   width: 1px;
-  height: 70px;
+  height: 68px;
   background: #d5dfe6;
 }
 
@@ -204,7 +198,7 @@ code, pre {
 }
 
 .up-badge-pill img {
-  height: 74px;
+  height: 76px;
   width: auto;
   display: block;
 }
@@ -213,8 +207,8 @@ code, pre {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 20px;
-  padding: 14px 22px;
+  gap: 18px;
+  padding: 14px 20px;
   border-radius: 14px;
   background: #ffffff;
   border: 1px solid var(--border);
@@ -222,14 +216,9 @@ code, pre {
   margin-bottom: 16px;
 }
 
-.footer-logos img.footer-logo-firma {
-  height: 48px;
-  width: auto;
-  display: block;
-}
-
+.footer-logos img.footer-logo-firma,
 .footer-logos img.footer-logo-up {
-  height: 56px;
+  height: 48px;
   width: auto;
   display: block;
 }
@@ -1153,11 +1142,9 @@ footer.footer {
     padding: 14px 20px;
     gap: 18px;
   }
-  .institutional-bar img.logo-firma {
-    height: 54px;
-  }
+  .institutional-bar img.logo-firma,
   .institutional-bar img.logo-up {
-    height: 62px;
+    height: 54px;
   }
   .institutional-divider {
     height: 48px;
