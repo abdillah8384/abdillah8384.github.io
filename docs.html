@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FIRMA Documentation — Complete Syntax, Tutorials &amp; Case Studies</title>
+  <meta name="description" content="Complete interactive documentation for FIRMA v0.3.0: .frm syntax, ASCII &amp; Unicode math, sets, params, vars, constraints, SOCP, SDP, Stochastic CVaR, Bilevel KKT, plotting, CLI, and engineering/oil &amp; gas/finance case studies." />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Scoped interactive docs layout (works with Dark & Light themes) */
+    .docs-shell {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 32px;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+      align-items: start;
+    }
+    .docs-sidebar {
+      position: sticky;
+      top: 86px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      max-height: calc(100vh - 108px);
+      overflow-y: auto;
+      box-shadow: var(--shadow-sm);
+    }
+    .docs-search {
+      width: 100%;
+      padding: 8px 11px;
+      margin-bottom: 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .docs-search:focus { border-color: var(--accent); }
+    .docs-group-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-subtle);
+      margin: 14px 8px 6px;
+    }
+    .docs-group-label:first-of-type { margin-top: 4px; }
+    .docs-nav-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .docs-nav-btn:hover {
+      color: var(--text);
+      background: var(--bg-subtle);
+    }
+    .docs-nav-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-ring);
+      font-weight: 600;
+    }
+    .docs-main {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+    .docs-panel { display: none; }
+    .docs-panel.active { display: block; animation: fadeIn 0.16s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .docs-panel h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .docs-panel h2 {
+      margin: 28px 0 10px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .docs-panel h3 {
+      margin: 20px 0 8px;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+    .docs-panel p, .docs-panel li {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.68;
+    }
+    .docs-lead {
+      font-size: 1.03rem !important;
+      margin-bottom: 22px;
+    }
+    .docs-code-wrap {
+      position: relative;
+      background: var(--bg-code);
+      border: 1px solid #223242;
+      border-radius: var(--radius-md);
+      margin: 14px 0 20px;
+      overflow: hidden;
+    }
+    .docs-code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: #0d1721;
+      border-bottom: 1px solid #1c2b3a;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #8b9eb0;
+    }
+    .docs-code-wrap pre {
+      margin: 0;
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      line-height: 1.62;
+      color: #e6edf3;
+    }
+    .docs-callout {
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--teal-soft);
+      border-left: 3px solid var(--teal);
+      margin: 16px 0;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .docs-table-wrap { overflow-x: auto; margin: 14px 0 20px; }
+    .docs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .docs-table th, .docs-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .docs-table th {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-subtle);
+      background: var(--bg-subtle);
+    }
+    .docs-table code {
+      font-size: 0.82rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+    .docs-pager {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .pager-btn {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: border-color 0.15s ease;
+    }
+    .pager-btn:hover { border-color: var(--accent); }
+    .pager-btn small { font-size: 0.72rem; color: var(--text-subtle); font-weight: 500; }
+    .pager-btn.next { text-align: right; margin-left: auto; }
+    .math-inline-block {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.85;
+      margin: 12px 0 18px;
+      overflow-x: auto;
+    }
+    @media (max-width: 960px) {
+      .docs-shell { grid-template-columns: 1fr; padding: 18px 16px 56px; }
+      .docs-sidebar { position: static; max-height: none; }
+      .docs-main { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Consistent Single-Line Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="FIRMA Home">
+        <span class="brand-logo-pill">
+          <img src="assets/FIRMA_logo_same_height_as_Universitas_Pertamina.jpg" alt="FIRMA Logo" />
+        </span>
+        <span class="version-pill">v0.3.0</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html#features">Architecture</a></li>
+          <li><a href="docs.html" class="active">Docs</a></li>
+          <li><a href="index.html#solvers">Solvers</a></li>
+          <li><a href="index.html#benchmarks">Benchmarks</a></li>
+          <li><a href="index.html#platform">Platform</a></li>
+          <li><a href="index.html#download">Download</a></li>
+          <li><a href="index.html#about">About</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="gh-pill" href="https://github.com/abdillah8384/FIRMA-Fast-Optimization-In-Rust-for-Mathematics-and-Algebra-" target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span>
+          <span class="gh-stars">★ MIT</span>
+        </a>
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark and light theme" title="Toggle theme">◐</button>
+        <button class="icon-btn mobile-toggle" id="mobile-toggle" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    <!-- Left Sidebar -->
+    <aside class="docs-sidebar" aria-label="Documentation menu">
+      <input type="search" id="docs-search" class="docs-search" placeholder="Search syntax or topic..." aria-label="Search documentation" />
+
+      <div class="docs-group-label">Getting Started</div>
+      <button class="docs-nav-btn active" data-target="installation">Installation &amp; Build</button>
+      <button class="docs-nav-btn" data-target="quickstart">Quickstart (First LP)</button>
+
+      <div class="docs-group-label">FIRMA (.frm) Syntax</div>
+      <button class="docs-nav-btn" data-target="structure">Model Structure &amp; Unicode</button>
+      <button class="docs-nav-btn" data-target="sets-params">Sets, Params &amp; CSV/XLSX</button>
+      <button class="docs-nav-btn" data-target="vars-constraints">Variables, Objective &amp; Constraints</button>
+      <button class="docs-nav-btn" data-target="conic">Conic: SOCP &amp; SDP</button>
+      <button class="docs-nav-btn" data-target="advanced">Stochastic &amp; Bilevel</button>
+      <button class="docs-nav-btn" data-target="plotting">Plotting &amp; Results</button>
+
+      <div class="docs-group-label">Solvers &amp; CLI</div>
+      <button class="docs-nav-btn" data-target="solvers-cli">Solvers &amp; firmac CLI</button>
+      <button class="docs-nav-btn" data-target="industrial">Robust, Digital Twin &amp; HPC</button>
+
+      <div class="docs-group-label">Applied Case Studies</div>
+      <button class="docs-nav-btn" data-target="case-power">Power &amp; Engineering</button>
+      <button class="docs-nav-btn" data-target="case-oilgas">Oil, Gas &amp; Refining</button>
+      <button class="docs-nav-btn" data-target="case-finance">Quantitative Finance</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="docs-main">
+      <!-- 1. Installation -->
+      <article class="docs-panel active" id="panel-installation">
+        <h1>Installation &amp; Build</h1>
+        <p class="docs-lead">Run <strong>FIRMA v0.3.0</strong> from prebuilt Windows x64 binaries or compile the Rust workspace from source.</p>
+
+        <h2>Option 1 — Prebuilt binaries (Windows x64)</h2>
+        <ol>
+          <li>Open the <a href="https://github.com/abdillah8384/FIRMA-Fast-Optimization-In-Rust-for-Mathematics-and-Algebra-/releases" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">GitHub Releases</a> page.</li>
+          <li>Download <code>firmac-&lt;version&gt;-windows-x64.zip</code> (includes bundled HiGHS 1.13, Ipopt 3.14 + MUMPS, and OpenBLAS) and/or the <strong>FIRMA Studio</strong> installer.</li>
+          <li>Extract to a folder (e.g. <code>C:\Tools\firma</code>) and optionally add it to your Windows <code>PATH</code>.</li>
+        </ol>
+
+        <h2>Option 2 — Build from source</h2>
+        <div class="docs-code-wrap">
+          <div class="docs-code-head"><span>PowerShell</span><button class="copy-btn" data-copy>Copy</button></div>
+          <pre><code>git clone https://github.com/abdillah8384/FIRMA-Fast-Optimization-In-Rust-for-Mathematics-and-Algebra-.git
+cd FIRMA-Fast-Optimization-In-Rust-for-Mathematics-and-Algebra-
+
+cargo build --release -p firma-cli
+target\release\firmac.exe solvers
+target\release\firmac.exe run examples\01_unit_commitment_milp.frm</code></pre>
+        </div>
+
+        <div class="docs-callout">
+          <strong>Verify commercial plugins:</strong> If you hold a license for Gurobi, CPLEX, Xpress, COPT, MOSEK, KNITRO, or CONOPT, test dynamic loading with <code>firmac probe-plugin gurobi "C:\path\to\gurobi110.dll"</code>.
+        </div>
+      </article>
+
+      <!-- 2. Quickstart -->
+      <article class="docs-panel" id="panel-quickstart">
+        <h1>Quickstart: Your First LP Model</h1>
+        <p class="docs-lead">Write, inspect, solve, and plot a classic <strong>Transportation Linear Program</strong> in under two minutes.</p>
+
+        <h2>Mathematical Model</h2>
+        <div class="math-inline-block">
+          min &nbsp; Σ<sub>i∈I</sub> Σ<sub>j∈J</sub> c<sub>i,j</sub> · x<sub>i,j</sub><br />
+          s.t. &nbsp;Σ<sub>j∈J</sub> x<sub>i,j</sub> ≤ a<sub>i</sub> &nbsp;&nbsp;∀ i ∈ I &nbsp;(Supply)<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Σ<sub>i∈I</sub> x<sub>i,j</sub> ≥ b<sub>j</sub> &nbsp;&nbsp;∀ j ∈ J &nbsp;(Demand)<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x<sub>i,j</sub> ≥ 0
+        </div>
+
+        <h2>Save as <code>transport.frm</code></h2>
+        <div class="docs-code-wrap">
+          <div class="docs-code-head"><span>transport.frm</span><button class="copy-btn" data-copy>Copy</button></div>
+          <pre><code>model Transport
+
+sets
+  I = {Seattle, SanDiego}
+  J = {NewYork, Chicago, Topeka}
+
+params
+  a[I] = {Seattle: 350, SanDiego: 600}            // supply
+  b[J] = {NewYork: 325, Chicago: 300, Topeka: 275} // demand
+  c[I, J] = 0.09                                   // cost per case
+
+vars
+  x[I, J] >= 0
+
+minimize Cost: sum[i in I, j in J] c[i, j] * x[i, j]
+
+subject to
+  Supply[i in I]: sum[j in J] x[i, j] <= a[i]
+  Demand[j in J]: sum[i in I] x[i, j] >= b[j]
+
+end
+
+solve Transport
+plot heatmap x[i, j] over j by i { title: "Optimal Shipments" }</code></pre>
+        </div>
+
+        <h2>Check, Solve &amp; Visualize</h2>
+        <div class="docs-code-wrap">
+          <div class="docs-code-head"><span>PowerShell</span><button class="copy-btn" data-copy>Copy</button></div>
+          <pre><code>firmac check transport.frm                          # parse, compile time &amp; class
+firmac run transport.frm --plots transport.html     # solve &amp; export interactive chart
+firmac latex transport.frm                          # render publication LaTeX
+firmac export transport.frm --format lp             # export CPLEX .lp</code></pre>
+        </div>
+      </article>
+
+      <!-- 3. Model Structure & Unicode -->
+      <article class="docs-panel" id="panel-structure">
+        <h1>Model Structure &amp; Unicode Notation</h1>
+        <p class="docs-lead">Every FIRMA program contains a declarative <code>model … end</code> block followed by one or more <code>solve</code> and optional <code>plot</code> statements.</p>
+
+        <h2>Skeleton</h2>
+        <div class="docs-code-wrap">
+          <div class="docs-code-head"><span>template.frm</span><button class="copy-btn" data-copy>Copy</button></div>
+          <pre><code>// Single-line comment
+model ModelName
+
+sets
+  ...
+params
+  ...
+vars
+  ...
+minimize ObjectiveName:   // or maximize
+  ...
+subject to
+  ...
+end
+
+solve ModelName with HiGHS { mip_gap: 0.0001 }</code></pre>
+        </div>
+
+        <h2>ASCII vs Unicode Syntax</h2>
+        <p>Write whichever reads best—both parse to the exact same internal syntax tree:</p>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead><tr><th>Concept</th><th>ASCII</th><th>Unicode</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td>Summation</td><td><code>sum[i in I]</code></td><td><code>Σ[i ∈ I]</code></td><td><code>Σ[g ∈ G] p[g]</code></td></tr>
+              <tr><td>Membership</td><td><code>in</code></td><td><code>∈</code></td><td><code>t ∈ T</code></td></tr>
+              <tr><td>Less/Greater equal</td><td><code>&lt;=</code>, <code>&gt;=</code></td><td><code>≤</code>, <code>≥</code></td><td><code>p[g] ≤ p_max[g]</code></td></tr>
+              <tr><td>PSD matrix cone</td><td><code>&gt;=_psd</code></td><td><code>⪰</code></td><td><code>X ⪰ 0</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 4. Sets, Params & External Data -->
+      <article class="docs-panel" id="panel-sets-params">
+        <h1>Sets, Parameters &amp; External Data</h1>
+        <p class="docs-lead">Define symbolic sets, integer ranges, inline arrays, key-value maps, broadcast scalars, or load directly from <code>csv()</code> and <code>xlsx()</code>.</p>
+
+        <div class="docs-code-wrap">
+          <div class="docs-code-head"><span>data_syntax.frm</span><button class="copy-btn" data-copy>Copy</button></div>
+          <pre><code>sets
+  G = {Coal_1, Gas_CCGT, Peaker_GT}           // symbolic set
+  T = 1..6                                     // integer range
+  N = csv("data/generators.csv", "generator")  // from CSV column
+
+params
+  total_load = 260                             // scalar
+  demand[T] = [110, 165, 210, 235, 190, 140]   // indexed vector
+  a[I] = {Seattle: 350, SanDiego: 600}         // key-value map
+  c[I, J] = 0.09                               // broadcast across 2D index
+  C[1..3, 1..3] = [[0, -1, -1],
+                   [-1, 0, -1],
+                   [-1, -1, 0]]                // 2D matrix
+  cost[G] = csv("data/generators.csv", "var_cost")</code></pre>
+        </div>
+
+        <div class="docs-callout">
+          <strong>Presolve speed:</strong> Data formulas and linear sums are evaluated by position in FIRMA's compiler (v0.2.1+), avoiding slow hash lookups on large industrial models.
+        </div>
+      </article>
+
+      <!-- 5. Variables, Objectives & Constraints -->
+      <article class="docs-panel" id="panel-vars-constraints">
+        <h1>Variables, Objectives &amp; Constraints</h1>
+        <p class="docs-lead">Declare continuous, bounded, binary, or symmetric matrix variables and express indexed constraints with conditional filters.</p>
+
+        <h2>Variables</h2>
+        <div class="docs-code-wrap">
+          <div class="docs-code-head"><span>vars_syntax.frm</span><button class="copy-btn" data-copy>Copy</button></div>
+          <pre><code>vars
+  x[I, J] >= 0              // non-negative continuous
+  p_gas >= 10, <= 90        // comma-separated lower &amp; upper bounds
+  w[A] in [0, 0.65]         // interval notation
+  u[G, T] binary            // 0/1 integer variable
+  X[1..3, 1..3] symmetric   // symmetric matrix (for SDP)</code></pre>
+        </div>
+
+        <h2>Indexed Constraints &amp; Filters</h2>
+        <p>Use <code>| condition</code> inside the index bracket to skip boundary periods (like <code>t &gt; 1</code> for ramping constraints), and write double-sided bounds naturally:</p>
+        <div class="docs-code-wrap">
+          <div class="docs-code-head"><span>constraints_syntax.frm</span><button class="copy-btn" data-copy>Copy</button></div>
+          <pre><code>minimize TotalCost:
+  sum[g in G, t in T] (var_cost[g] * p[g, t] + fixed_cost[g] * u[g, t])
+
+subject to
+  PowerBalance[t in T]:
+    sum[g in G] p[g, t] == demand[t]
+
+  GenLimits[g in G, t in T]:
+    p_min[g] * u[g, t] <= p[g, t] <= p_max[g] * u[g, t]
+
+  RampUp[g in G, t in T | t > 1]:
+    p[g, t] - p[g, t - 1] <= ramp[g]
+
+  RampDown[g in G, t in T | t > 1]:
+    p[g, t - 1] - p[g, t] <= ramp[g]</code></pre>
+        </div>
+      </article>
+
+      <!-- 6. Conic: SOCP & SDP -->
+      <article class="docs-panel" id="panel-conic">
+        <h1>Conic Programming: SOCP &amp; SDP</h1>
+        <p class="docs-lead">FIRMA includes built-in conic primitives solved natively by <strong>Clarabel</strong> (with shipped OpenBLAS for SDP) or bridged to LP/MILP via outer approximation.</p>
+
+        <h2>Second-Order Cone (<code>norm2</code>)</h2>
+        <div class="docs-code-wrap">
+          <div class="docs-code-head"><span>socp.frm</span><button class="copy-btn" data-copy>Copy</button></div>
+          <pre><code>subject to
+  Budget: sum[a in A] w[a] == 1
+  RiskCone: norm2(
+    sigma["Solar_ETF"] * w["Solar_ETF"],
+    sigma["Grid_Bond"] * w["Grid_Bond"],
+    sigma["Battery_Tech"] * w["Battery_Tech"],
+    sigma["Wind_Trust"] * w["Wind_Trust"]
+  ) <= risk_cap</code></pre>
+        </div>
+
+        <h2>Semidefinite Programming (<code>trace</code> &amp; <code>&gt;=_psd</code>)</h2>
+        <div class="docs-code-wrap">
+          <div class="docs-code-head"><span>sdp_maxcut.frm</span><button class="copy-btn" data-copy>Copy</button></div>
+          <pre><code>model MaxCutSDP
+params
+  C[1..3, 1..3] = [[0, -1, -1], [-1, 0, -1], [-1, -1, 0]]
+vars
+  X[1..3, 1..3] symmetric
+minimize TraceObj:
+  trace(C * X)
+subject to
+  PSD_Cone: X >=_psd 0
+  Diag1:    X[1, 1] == 1
+  Diag2:    X[2, 2] == 1
+  Diag3:    X[3, 3] == 1
+end
+solve MaxCutSDP with Clarabel</code></pre>
+        </div>
+      </article>
+
+      <!-- 7. Stochastic & Bilevel -->
+      <article class="docs-panel" id="panel-advanced">
+        <h1>Stochastic (CVaR) &amp; Bilevel (KKT)</h1>
+        <p class="docs-lead">Write multi-stage uncertainty and leader–follower games directly—FIRMA performs deterministic linearization and KKT/Big-M reformulation automatically.</p>
+
+        <h2>Two-Stage Stochastic Programming (<code>E[]</code> &amp; <code>CVaR</code>)</h2>
+        <div class="docs-code-wrap">
+          <div class="docs-code-head"><span>stochastic_cvar.frm</span><button class="copy-btn" data-copy>Copy</button></div>
+          <pre><code>stage 1
+  vars
+    cap_invest in [0, 300]
+end
+
+stage 2 for w in Omega
+  vars
+    shortfall[w] >= 0
+  subject to
+    MeetLoad: cap_invest + shortfall[w] >= load[w]
+end
+
+minimize RiskAverseCost:
+  100 * cap_invest + 0.7 * E[w in Omega] 320 * shortfall[w]
+  + 0.3 * CVaR(0.9)[w in Omega] 320 * shortfall[w]</code></pre>
+        </div>
+
+        <h2>Bilevel Optimization (<code>follower</code> → KKT MPEC)</h2>
+        <div class="docs-code-wrap">
+          <div class="docs-code-head"><span>bilevel_bidding.frm</span><button class="copy-btn" data-copy>Copy</button></div>
+          <pre><code>vars
+  bid_price in [18, 85]
+
+follower MarketClearing sees bid_price
+  vars
+    dispatch >= 0
+  minimize
+    bid_price * dispatch
+  subject to
+    Cap: dispatch <= 100 dual mu_max
+    Req: dispatch >= 40 dual mu_min
+end
+
+maximize LeaderRevenue:
+  (price_cap - marginal_cost) * MarketClearing.dispatch - 0.5 * bid_price</code></pre>
+        </div>
+      </article>
+
+      <!-- 8. Plotting & Results -->
+      <article class="docs-panel" id="panel-plotting">
+        <h1>Built-in Plotting &amp; Result Export</h1>
+        <p class="docs-lead">Declare charts right inside your <code>.frm</code> file. FIRMA Studio renders them live, and <code>firmac</code> exports standalone HTML with CSV download buttons.</p>
+
+        <div class="docs-code-wrap">
+          <div class="docs-code-head"><span>plots.frm</span><button class="copy-btn" data-copy>Copy</button></div>
+          <pre><code>plot bar p[g] { title: "Optimal dispatch", ylabel: "MW" }
+plot bar 2 * a[g] * p[g] + b[g] { title: "Marginal cost", ylabel: "$/MWh" }
+plot line demand[t] as "demand", sum[g in G] p[g, t] as "supply" { title: "Demand vs Supply", ylabel: "MW" }
+plot stacked p[g, t] over t by g { title: "Generation schedule", ylabel: "MW" }
+plot pie p[g] { title: "Load share" }
+plot heatmap u[g, t] over t by g { title: "Commitment (1 = on)" }</code></pre>
+        </div>
+
+        <div class="docs-code-wrap">
+          <div class="docs-code-head"><span>Export commands</span><button class="copy-btn" data-copy>Copy</button></div>
+          <pre><code>firmac run model.frm --plots charts.html --plots-csv charts_data/
+firmac run model.frm --report benchmark_results.csv</code></pre>
+        </div>
+      </article>
+
+      <!-- 9. Solvers & CLI -->
+      <article class="docs-panel" id="panel-solvers-cli">
+        <h1>Solvers &amp; <code>firmac</code> CLI Reference</h1>
+        <p class="docs-lead">Auto-classification selects the right backend across 18 supported solvers, or override explicitly with <code>--solver</code>.</p>
+
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td><code>firmac run &lt;file&gt;</code></td><td>Compile &amp; solve (<code>--solver</code>, <code>--outer-approx</code>, <code>--decompose</code>, <code>--plots</code>, <code>--report</code>)</td></tr>
+              <tr><td><code>firmac check &lt;file&gt;</code></td><td>Measure parse/compile time, vars, constraints, nnz, and class (<code>--repeat</code>, <code>--csv</code>)</td></tr>
+              <tr><td><code>firmac latex &lt;file&gt;</code></td><td>Render textbook LaTeX formulation</td></tr>
+              <tr><td><code>firmac export &lt;file&gt;</code></td><td>Export to CPLEX <code>.lp</code> or <code>.mps</code></td></tr>
+              <tr><td><code>firmac fmt --write &lt;files&gt;</code></td><td>Format <code>.frm</code> source files in standard layout</td></tr>
+              <tr><td><code>firmac migrate --write &lt;files&gt;</code></td><td>Convert FIRMA 1 / 2 files to current syntax (saves <code>.frm1</code> backup)</td></tr>
+              <tr><td><code>firmac solvers</code></td><td>List discovered native, C-API, MP-driver, and commercial plugin solvers</td></tr>
+              <tr><td><code>firmac probe-plugin</code></td><td>Verify dynamic loading of Gurobi/CPLEX/Xpress/COPT/MOSEK/KNITRO/CONOPT</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 10. Robust, Digital Twin & HPC -->
+      <article class="docs-panel" id="panel-industrial">
+        <h1>Robust/DRO, Digital Twins &amp; HPC</h1>
+        <p class="docs-lead">Deploy optimization under uncertainty, live denoised telemetry loops, parallel sweeps, and REST/MCP servers right from <code>firmac</code>.</p>
+
+        <div class="docs-code-wrap">
+          <div class="docs-code-head"><span>PowerShell</span><button class="copy-btn" data-copy>Copy</button></div>
+          <pre><code># 1. Exact Robust &amp; DRO reformulations (box, budgeted, ellipsoidal, chance, dro)
+firmac robust examples/industrial_digital_twin_microgrid.frm --set budgeted --delta 0.05 --gamma 2.0
+firmac robust examples/industrial_digital_twin_microgrid.frm --set ellipsoidal --delta 0.08 --radius 1.5
+firmac robust examples/industrial_digital_twin_microgrid.frm --set dro --delta 0.05 --epsilon 0.05
+
+# 2. Closed-loop Digital Twin simulation (Hampel + Kalman denoising)
+firmac twin-sim examples/industrial_digital_twin_microgrid.frm --param demand_mw --nominal 85 --noise 4.0 --steps 12
+
+# 3. HPC Hypercube sweep &amp; cluster manifests (slurm, pbs, k8s)
+firmac sweep examples/industrial_digital_twin_microgrid.frm --scenarios scenarios.json
+firmac hpc-manifest examples/industrial_digital_twin_microgrid.frm --backend slurm --nodes 4 --cpus 16 --mem-gb 64
+
+# 4. O(1)-memory Big Data streaming aggregation
+firmac bigdata dataset.csv --group-by region --cols demand,price
+
+# 5. Launch REST, Web Console &amp; MCP JSON-RPC 2.0 server
+firmac serve --host 127.0.0.1 --port 8080</code></pre>
+        </div>
+      </article>
+
+      <!-- 11. Case Study: Power & Engineering -->
+      <article class="docs-panel" id="panel-case-power">
+        <h1>Case Study: Power Systems &amp; Engineering</h1>
+        <p class="docs-lead">Multi-period thermal Unit Commitment with spinning reserve and inter-temporal ramping limits (MILP).</p>
+
+        <div class="docs-code-wrap">
+          <div class="docs-code-head"><span>unit_commitment_reserve.frm</span><button class="copy-btn" data-copy>Copy</button></div>
+          <pre><code>model UnitCommitmentReserve
+sets
+  G = {Coal_1, Gas_CCGT, Peaker_GT}
+  T = 1..6
+params
+  var_cost[G]   = [22, 38, 65]
+  fixed_cost[G] = [180, 95, 40]
+  p_min[G]      = [30, 20, 10]
+  p_max[G]      = [120, 90, 60]
+  ramp[G]       = [45, 60, 60]
+  demand[T]     = [110, 165, 210, 235, 190, 140]
+  reserve[T]    = [15, 20, 25, 30, 25, 15]
+vars
+  p[G, T] >= 0
+  u[G, T] binary
+minimize TotalOperatingCost:
+  sum[g in G, t in T] (var_cost[g] * p[g, t] + fixed_cost[g] * u[g, t])
+subject to
+  PowerBalance[t in T]:             sum[g in G] p[g, t] == demand[t]
+  SpinningReserve[t in T]:          sum[g in G] p_max[g] * u[g, t] >= demand[t] + reserve[t]
+  GenLimits[g in G, t in T]:        p_min[g] * u[g, t] <= p[g, t] <= p_max[g] * u[g, t]
+  RampUp[g in G, t in T | t > 1]:   p[g, t] - p[g, t - 1] <= ramp[g]
+  RampDown[g in G, t in T | t > 1]: p[g, t - 1] - p[g, t] <= ramp[g]
+end
+solve UnitCommitmentReserve with HiGHS { mip_gap: 0.0001 }</code></pre>
+        </div>
+      </article>
+
+      <!-- 12. Case Study: Oil & Gas -->
+      <article class="docs-panel" id="panel-case-oilgas">
+        <h1>Case Study: Oil &amp; Gas Gas-Lift Allocation (NLP)</h1>
+        <p class="docs-lead">Maximize incremental oil production across wells subject to compressor lift-gas supply—solved with <strong>Ipopt</strong> using FIRMA's exact automatic differentiation.</p>
+
+        <div class="docs-code-wrap">
+          <div class="docs-code-head"><span>gas_lift_nlp.frm</span><button class="copy-btn" data-copy>Copy</button></div>
+          <pre><code>model GasLiftOptimizationNLP
+sets
+  W = {Well_1, Well_2, Well_3, Well_4}
+params
+  a[W]     = [850, 620, 980, 540]     // incremental oil asymptote (bbl/day)
+  b[W]     = [0.45, 0.70, 0.30, 0.55] // response curvature (1/MMscfd)
+  g_max[W] = [6.0, 5.0, 7.0, 4.5]     // valve max injection (MMscfd)
+  G_total  = 12.0                     // total lift gas available (MMscfd)
+vars
+  g[W] >= 0
+maximize IncrementalOil:
+  sum[w in W] a[w] * (1 - exp(-b[w] * g[w]))
+subject to
+  LiftGasBudget: sum[w in W] g[w] <= G_total
+  ValveCap[w in W]: g[w] <= g_max[w]
+end
+solve GasLiftOptimizationNLP with Ipopt
+plot bar g[w] { title: "Optimal Lift Gas Injection", ylabel: "MMscfd" }</code></pre>
+        </div>
+      </article>
+
+      <!-- 13. Case Study: Quantitative Finance -->
+      <article class="docs-panel" id="panel-case-finance">
+        <h1>Case Study: Markowitz Portfolio Optimization (QP)</h1>
+        <p class="docs-lead">Balance expected return against variance with concentration caps, solved natively in Rust via <strong>Clarabel</strong>.</p>
+
+        <div class="docs-code-wrap">
+          <div class="docs-code-head"><span>markowitz_qp.frm</span><button class="copy-btn" data-copy>Copy</button></div>
+          <pre><code>model MarkowitzQP
+sets
+  A = {Equity_US, Equity_EM, Corp_Bond, Treasury, Gold}
+params
+  mu[A]    = [0.105, 0.125, 0.055, 0.038, 0.062]
+  sigma[A] = [0.16, 0.22, 0.07, 0.04, 0.13]
+  lambda   = 3.5
+vars
+  w[A] in [0, 0.45]
+maximize RiskAdjustedReturn:
+  sum[a in A] (mu[a] * w[a] - 0.5 * lambda * sigma[a]^2 * w[a]^2)
+subject to
+  Budget: sum[a in A] w[a] == 1
+end
+solve MarkowitzQP with Clarabel
+plot pie w[a] { title: "Markowitz Portfolio Weights" }</code></pre>
+        </div>
+      </article>
+
+      <!-- Prev / Next Pager -->
+      <div class="docs-pager">
+        <button class="pager-btn prev" id="btn-prev" style="visibility:hidden;"><small>← Previous</small><span id="prev-label"></span></button>
+        <button class="pager-btn next" id="btn-next"><small>Next →</small><span id="next-label"></span></button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const navBtns = Array.from(document.querySelectorAll('.docs-nav-btn'));
+      const panels = Array.from(document.querySelectorAll('.docs-panel'));
+      const prevBtn = document.getElementById('btn-prev');
+      const nextBtn = document.getElementById('btn-next');
+      const prevLabel = document.getElementById('prev-label');
+      const nextLabel = document.getElementById('next-label');
+      let currentIdx = 0;
+
+      function activate(id) {
+        const idx = navBtns.findIndex(b => b.dataset.target === id);
+        if (idx === -1) return;
+        currentIdx = idx;
+        navBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
+        panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + id));
+        history.replaceState(null, '', '#' + id);
+
+        if (idx > 0) {
+          prevBtn.style.visibility = 'visible';
+          prevLabel.textContent = navBtns[idx - 1].textContent;
+        } else {
+          prevBtn.style.visibility = 'hidden';
+        }
+        if (idx < navBtns.length - 1) {
+          nextBtn.style.visibility = 'visible';
+          nextLabel.textContent = navBtns[idx + 1].textContent;
+        } else {
+          nextBtn.style.visibility = 'hidden';
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      navBtns.forEach(btn => btn.addEventListener('click', () => activate(btn.dataset.target)));
+      prevBtn.addEventListener('click', () => { if (currentIdx > 0) activate(navBtns[currentIdx - 1].dataset.target); });
+      nextBtn.addEventListener('click', () => { if (currentIdx < navBtns.length - 1) activate(navBtns[currentIdx + 1].dataset.target); });
+
+      // Search filter
+      document.getElementById('docs-search').addEventListener('input', function (e) {
+        const q = e.target.value.toLowerCase().trim();
+        navBtns.forEach(btn => {
+          const panelText = document.getElementById('panel-' + btn.dataset.target).textContent.toLowerCase();
+          btn.style.display = (!q || btn.textContent.toLowerCase().includes(q) || panelText.includes(q)) ? 'block' : 'none';
+        });
+      });
+
+      // Copy buttons
+      document.querySelectorAll('[data-copy]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const code = btn.closest('.docs-code-wrap').querySelector('code').textContent;
+          await navigator.clipboard.writeText(code);
+          const orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = orig; }, 1400);
+        });
+      });
+
+      // Theme toggle (matches main site)
+      const root = document.documentElement;
+      const saved = localStorage.getItem('firma-theme');
+      if (saved === 'light') root.classList.remove('dark');
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        root.classList.toggle('dark');
+        localStorage.setItem('firma-theme', root.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      // Mobile menu
+      document.getElementById('mobile-toggle').addEventListener('click', () => {
+        document.getElementById('nav-links').classList.toggle('open');
+      });
+
+      // Deep-link hash support
+      const hash = location.hash.replace('#', '');
+      activate(navBtns.some(b => b.dataset.target === hash) ? hash : navBtns[0].dataset.target);
+    })();
+  </script>
+</body>
+</html>

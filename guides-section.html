@@ -1,0 +1,160 @@
+    <!-- ====================================================================
+         oximo.dev-Style Math-to-Code, Guides Hub & Domain Showcase
+         Paste this section inside <main> (e.g. right above <section id="docs">)
+         ==================================================================== -->
+    <section class="guides-section" id="guides">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-kicker">Guides &amp; Tutorials</span>
+          <h2>From Textbook Math to Production Optimization</h2>
+          <p>
+            Explore step-by-step FIRMA guides, runnable <code>.frm</code> examples, solver benchmarks,
+            and real-world case studies across engineering, oil &amp; gas, and quantitative finance.
+          </p>
+        </div>
+
+        <!-- Math to Code Split Card -->
+        <div class="math-code-grid">
+          <div class="math-panel">
+            <div>
+              <div class="math-panel-title">Mathematical Formulation · Transportation LP</div>
+              <p style="margin:0 0 8px;color:var(--text-muted);font-size:0.9rem;">
+                Write operations-research formulations naturally—no boilerplate matrices or solver-specific wrappers.
+              </p>
+              <div class="math-formula-box">
+                min &nbsp; Σ<sub>i∈I</sub> Σ<sub>j∈J</sub> c<sub>i,j</sub> · x<sub>i,j</sub><br />
+                s.t. &nbsp;Σ<sub>j∈J</sub> x<sub>i,j</sub> ≤ a<sub>i</sub> &nbsp;&nbsp;∀ i ∈ I &nbsp;(Supply)<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Σ<sub>i∈I</sub> x<sub>i,j</sub> ≥ b<sub>j</sub> &nbsp;&nbsp;∀ j ∈ J &nbsp;(Demand)<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x<sub>i,j</sub> ≥ 0 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;∀ i ∈ I, j ∈ J
+              </div>
+            </div>
+            <div class="math-meta">
+              <span class="math-badge">Auto-class: LP</span>
+              <span class="math-badge">Solver: HiGHS 1.13</span>
+              <span class="math-badge">CLI: firmac run transport.frm</span>
+            </div>
+          </div>
+
+          <div class="code-window" style="height:100%;">
+            <div class="code-header">
+              <div class="window-dots"><span></span><span></span><span></span></div>
+              <span style="font-family:var(--font-mono);font-size:0.76rem;color:#9eb0be;">transport.frm</span>
+            </div>
+            <pre class="code-body" style="max-height:none;"><code><span class="tok-kw">model</span> Transport
+
+<span class="tok-kw">sets</span>
+  I = {Seattle, SanDiego}
+  J = {NewYork, Chicago, Topeka}
+
+<span class="tok-kw">params</span>
+  a[I] = {Seattle: <span class="tok-num">350</span>, SanDiego: <span class="tok-num">600</span>}
+  b[J] = {NewYork: <span class="tok-num">325</span>, Chicago: <span class="tok-num">300</span>, Topeka: <span class="tok-num">275</span>}
+  c[I, J] = <span class="tok-num">0.09</span>
+
+<span class="tok-kw">vars</span>
+  x[I, J] >= <span class="tok-num">0</span>
+
+<span class="tok-kw">minimize</span> Cost: <span class="tok-fn">sum</span>[i <span class="tok-kw">in</span> I, j <span class="tok-kw">in</span> J] c[i, j] * x[i, j]
+
+<span class="tok-kw">subject to</span>
+  Supply[i <span class="tok-kw">in</span> I]: <span class="tok-fn">sum</span>[j <span class="tok-kw">in</span> J] x[i, j] &lt;= a[i]
+  Demand[j <span class="tok-kw">in</span> J]: <span class="tok-fn">sum</span>[i <span class="tok-kw">in</span> I] x[i, j] &gt;= b[j]
+
+<span class="tok-kw">end</span>
+
+<span class="tok-kw">solve</span> Transport</code></pre>
+          </div>
+        </div>
+
+        <!-- 9-Card Guides Grid -->
+        <div class="guides-grid">
+          <a class="guide-card" href="https://github.com/abdillah8384/FIRMA-Fast-Optimization-In-Rust-for-Mathematics-and-Algebra-/blob/main/docs/installation.md" target="_blank" rel="noopener noreferrer">
+            <span class="guide-icon">01</span>
+            <h3>Installation</h3>
+            <p>Download prebuilt <code>firmac</code> and FIRMA Studio for Windows x64, or compile from source with Cargo.</p>
+            <span class="guide-link-label">Read guide →</span>
+          </a>
+
+          <a class="guide-card" href="https://github.com/abdillah8384/FIRMA-Fast-Optimization-In-Rust-for-Mathematics-and-Algebra-/blob/main/docs/quickstart.md" target="_blank" rel="noopener noreferrer">
+            <span class="guide-icon">02</span>
+            <h3>Quickstart</h3>
+            <p>Build, check, solve, and visualize your first linear and mixed-integer program in under two minutes.</p>
+            <span class="guide-link-label">Read guide →</span>
+          </a>
+
+          <a class="guide-card" href="https://github.com/abdillah8384/FIRMA-Fast-Optimization-In-Rust-for-Mathematics-and-Algebra-/blob/main/docs/modeling.md" target="_blank" rel="noopener noreferrer">
+            <span class="guide-icon">03</span>
+            <h3>Modeling Language</h3>
+            <p>Sets, parameters, indexed filters, ASCII &amp; Unicode math, quadratic, SOCP (<code>norm2</code>), and SDP (<code>&gt;=_psd</code>).</p>
+            <span class="guide-link-label">Read guide →</span>
+          </a>
+
+          <a class="guide-card" href="https://github.com/abdillah8384/FIRMA-Fast-Optimization-In-Rust-for-Mathematics-and-Algebra-/blob/main/docs/solvers.md" target="_blank" rel="noopener noreferrer">
+            <span class="guide-icon">04</span>
+            <h3>Solvers &amp; FOSI</h3>
+            <p>Auto-classification across HiGHS, Ipopt + AD, Clarabel, commercial plugins, AMPL-MP drivers, and cuOpt.</p>
+            <span class="guide-link-label">Read guide →</span>
+          </a>
+
+          <a class="guide-card" href="https://github.com/abdillah8384/FIRMA-Fast-Optimization-In-Rust-for-Mathematics-and-Algebra-/blob/main/docs/results-and-plotting.md" target="_blank" rel="noopener noreferrer">
+            <span class="guide-icon">05</span>
+            <h3>Results &amp; Plotting</h3>
+            <p>Built-in <code>plot bar</code>, <code>line</code>, <code>stacked</code>, <code>pie</code>, and <code>heatmap</code> export to interactive HTML and CSV.</p>
+            <span class="guide-link-label">Read guide →</span>
+          </a>
+
+          <a class="guide-card" href="https://github.com/abdillah8384/FIRMA-Fast-Optimization-In-Rust-for-Mathematics-and-Algebra-/blob/main/docs/debugging-and-cli.md" target="_blank" rel="noopener noreferrer">
+            <span class="guide-icon">06</span>
+            <h3>CLI &amp; Debugging</h3>
+            <p>Benchmark parse/compile times with <code>check --repeat</code>, format with <code>fmt</code>, render LaTeX, and migrate old models.</p>
+            <span class="guide-link-label">Read guide →</span>
+          </a>
+
+          <a class="guide-card" href="https://github.com/abdillah8384/FIRMA-Fast-Optimization-In-Rust-for-Mathematics-and-Algebra-/blob/main/docs/io-and-data.md" target="_blank" rel="noopener noreferrer">
+            <span class="guide-icon">07</span>
+            <h3>I/O &amp; Big Data</h3>
+            <p>Load <code>csv()</code> and <code>xlsx()</code> tables, export <code>.lp</code>/<code>.mps</code>, and aggregate gigabyte logs in O(1) memory.</p>
+            <span class="guide-link-label">Read guide →</span>
+          </a>
+
+          <a class="guide-card" href="https://github.com/abdillah8384/FIRMA-Fast-Optimization-In-Rust-for-Mathematics-and-Algebra-/blob/main/docs/advanced-optimization.md" target="_blank" rel="noopener noreferrer">
+            <span class="guide-icon">08</span>
+            <h3>Stochastic, Bilevel &amp; Twins</h3>
+            <p>Two-stage <code>CVaR</code>, KKT bilevel <code>follower</code>, Robust/DRO, Hampel+Kalman Digital Twins, and HPC sweeps.</p>
+            <span class="guide-link-label">Read guide →</span>
+          </a>
+
+          <a class="guide-card" href="https://github.com/abdillah8384/FIRMA-Fast-Optimization-In-Rust-for-Mathematics-and-Algebra-/blob/main/docs/INDUSTRIAL_PLATFORM.md" target="_blank" rel="noopener noreferrer">
+            <span class="guide-icon">09</span>
+            <h3>REST, Web &amp; MCP Engine</h3>
+            <p>Deploy <code>firmac serve</code> with async job queues, versioned models, Digital Twin APIs, and MCP JSON-RPC 2.0.</p>
+            <span class="guide-link-label">Read reference →</span>
+          </a>
+        </div>
+
+        <!-- Applied Domains Row -->
+        <div class="domains-grid">
+          <div class="domain-card">
+            <h4>⚡ Power Systems &amp; Engineering</h4>
+            <p>Unit commitment with spinning reserve, DC-OPF, quadratic economic dispatch with carbon tax, and chemical feedstock blending.</p>
+          </div>
+          <div class="domain-card">
+            <h4>🛢️ Oil, Gas &amp; Refining</h4>
+            <p>Multi-well production allocation under water/gas limits, nonlinear gas-lift optimization (<code>Ipopt</code>), and refinery gasoline blending.</p>
+          </div>
+          <div class="domain-card">
+            <h4>📈 Quantitative Finance</h4>
+            <p>Markowitz mean-variance QP, robust SOCP risk-budgeted portfolios (<code>norm2</code>), and two-stage <code>CVaR(95%)</code> tail-risk optimization.</p>
+          </div>
+        </div>
+
+        <!-- Resources Strip -->
+        <div class="resources-strip">
+          <a class="resource-chip" href="https://github.com/abdillah8384/FIRMA-Fast-Optimization-In-Rust-for-Mathematics-and-Algebra-" target="_blank" rel="noopener noreferrer">Source Code</a>
+          <a class="resource-chip" href="https://github.com/abdillah8384/FIRMA-Fast-Optimization-In-Rust-for-Mathematics-and-Algebra-/tree/main/examples" target="_blank" rel="noopener noreferrer">Example Models</a>
+          <a class="resource-chip" href="https://github.com/abdillah8384/FIRMA-Fast-Optimization-In-Rust-for-Mathematics-and-Algebra-/releases" target="_blank" rel="noopener noreferrer">Releases &amp; Studio IDE</a>
+          <a class="resource-chip" href="https://github.com/abdillah8384/FIRMA-Fast-Optimization-In-Rust-for-Mathematics-and-Algebra-/blob/main/REPRODUCE.md" target="_blank" rel="noopener noreferrer">Benchmarks</a>
+          <a class="resource-chip" href="https://github.com/abdillah8384/FIRMA-Fast-Optimization-In-Rust-for-Mathematics-and-Algebra-/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a>
+        </div>
+      </div>
+    </section>
