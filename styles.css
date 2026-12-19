@@ -1,5 +1,5 @@
-/* ==========================================================================
-   FIRMA — Fast Optimization in Rust for Mathematics and Algebra
+﻿/* ==========================================================================
+   FIRMA â€” Fast Optimization in Rust for Mathematics and Algebra
    Official Website Design System (Dark & Light Themes)
    ========================================================================== */
 
@@ -115,22 +115,24 @@ code, pre {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 82px;
+  max-width: 1320px;
+  height: 68px;
   gap: 16px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   font-weight: 800;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   letter-spacing: -0.02em;
   flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .brand img {
-  height: 46px;
+  height: 34px;
   width: auto;
   border-radius: 6px;
 }
@@ -139,11 +141,12 @@ code, pre {
   display: inline-flex;
   align-items: center;
   background: #ffffff;
-  padding: 7px 16px;
-  border-radius: 12px;
+  padding: 5px 12px;
+  border-radius: 10px;
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
+  flex-shrink: 0;
 }
 
 .brand-logo-pill:hover {
@@ -152,7 +155,7 @@ code, pre {
 }
 
 .brand-logo-pill img {
-  height: 44px;
+  height: 32px;
   width: auto;
   display: block;
   border-radius: 0;
@@ -234,21 +237,39 @@ code, pre {
   border: 1px solid var(--accent-ring);
 }
 
+.navbar nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 2px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+.nav-links li {
+  flex-shrink: 0;
+}
+
 .nav-links a {
-  font-size: 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.86rem;
   font-weight: 500;
   color: var(--text-muted);
   padding: 7px 11px;
   border-radius: var(--radius-sm);
+  white-space: nowrap;
+  line-height: 1.2;
   transition: color 0.15s ease, background 0.15s ease;
 }
 
@@ -261,8 +282,9 @@ code, pre {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .gh-pill {
@@ -568,7 +590,9 @@ code, pre {
 .tok-cm { color: #6e8396; font-style: italic; }
 
 /* ==========================================================================
-   Sections Common
+   Sections
+
+Common
    ========================================================================== */
 
 section.section {
@@ -1125,19 +1149,37 @@ footer.footer {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1120px) {
+  .navbar nav {
+    flex: 0 0 auto;
+  }
   .nav-links {
     display: none;
     position: absolute;
-    top: 82px;
+    top: 68px;
     left: 0;
     right: 0;
     flex-direction: column;
     align-items: stretch;
     background: var(--bg);
     border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
     padding: 12px 24px 18px;
+    gap: 4px;
   }
+  .nav-links a {
+    padding: 10px 12px;
+    font-size: 0.94rem;
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .mobile-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 768px) {
   .institutional-bar {
     padding: 14px 20px;
     gap: 18px;
@@ -1148,12 +1190,6 @@ footer.footer {
   }
   .institutional-divider {
     height: 48px;
-  }
-  .nav-links.open {
-    display: flex;
-  }
-  .mobile-toggle {
-    display: inline-flex;
   }
   .grid-3,
   .grid-2,
